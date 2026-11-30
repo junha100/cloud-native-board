@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# SQLite
+*.db
+*.db-journal
+
+# Environment
+.env
+.env.*
+
+# Editor
+.vscode/

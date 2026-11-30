@@ -1,0 +1,223 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    background: #f5f7fb;
+    color: #1e293b;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.header {
+    background: white;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 20px 0;
+}
+
+.header .logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #2563eb;
+}
+
+.header p {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.intro {
+    margin: 45px 0 30px;
+}
+
+.intro h1 {
+    font-size: 32px;
+    margin: 0 0 8px;
+}
+
+.intro p {
+    color: #64748b;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.card h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+label {
+    display: block;
+    margin: 20px 0 8px;
+    font-weight: 600;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    background: white;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+button[hidden] {
+    display: none;
+}
+
+#cancel-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.posts-section {
+    margin-top: 45px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    font-size: 22px;
+    margin: 0;
+}
+
+#post-count {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.post-item {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 15px;
+}
+
+.post-item h3 {
+    margin: 0 0 10px;
+    font-size: 19px;
+}
+
+.post-item p {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-date {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.post-actions button {
+    padding: 7px 14px;
+    font-size: 13px;
+}
+
+.delete-btn {
+    background: #ef4444;
+}
+
+.delete-btn:hover {
+    background: #dc2626;
+}
+
+.empty-message {
+    text-align: center;
+    color: #94a3b8;
+    padding: 50px;
+}
+
+#status-message {
+    color: #2563eb;
+    margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 45px 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .intro {
+        margin-top: 30px;
+    }
+
+    .intro h1 {
+        font-size: 26px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .section-header {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+
