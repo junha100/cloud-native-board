@@ -7,7 +7,7 @@ on:
       - main
 
 permissions:
-  contents: read
+  contents: write
   packages: write
 
 jobs:
@@ -49,5 +49,19 @@ jobs:
           push: true
           tags: |
             ghcr.io/junha100/cloud-native-board-frontend:latest
-            ghcr.io/junha100/cloud-native-board-frontend:${{ github.sha }}
+            ghcr.io/junha100/cloud-native-board-frontend:${{ github.sha }}
+      # Kubernetes 이미지 버전 자동 갱신
+      - name: Update Kubernetes image tags
+        run: |
+          sed -i "s|newTag: .*|newTag: ${GITHUB_SHA}|g" k8s/kustomization.yaml
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add k8s/kustomization.yaml
+
+          if ! git diff --cached --quiet; then
+            git commit -m "Update Kubernetes image tags"
+            git push origin HEAD:main
+          fi
 

@@ -7,3 +7,10 @@ resources:
   - backend-service.yml
   - frontend-deploy.yml
   - frontend-service.yml
+
+images:
+  - name: ghcr.io/junha100/cloud-native-board-backend
+    newTag: latest
+  - name: ghcr.io/junha100/cloud-native-board-frontend
+    newTag: latest
+
