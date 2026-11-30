@@ -1,0 +1,36 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: board-backend
+  namespace: cloud-board
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: board-backend
+  template:
+    metadata:
+      labels:
+        app: board-backend
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: myserver02
+      containers:
+        - name: backend
+          image: ghcr.io/junha100/cloud-native-board-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          env:
+            - name: DB_PATH
+              value: /data/board.db
+          volumeMounts:
+            - name: board-data
+              mountPath: /data
+      volumes:
+        - name: board-data
+          persistentVolumeClaim:
+            claimName: cloud-board-pvc

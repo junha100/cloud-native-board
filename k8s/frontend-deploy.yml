@@ -1,0 +1,22 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: board-frontend
+  namespace: cloud-board
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: board-frontend
+  template:
+    metadata:
+      labels:
+        app: board-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: ghcr.io/junha100/cloud-native-board-frontend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 80
