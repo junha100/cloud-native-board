@@ -10,7 +10,7 @@ resources:
 
 images:
   - name: ghcr.io/junha100/cloud-native-board-backend
-    newTag: 7281d2df0e6fbaed08dbfe8089049792c557bee7
+    newTag: ea63dd32f04a49b51c00427efcea752af6a0bc99
   - name: ghcr.io/junha100/cloud-native-board-frontend
-    newTag: 7281d2df0e6fbaed08dbfe8089049792c557bee7
+    newTag: ea63dd32f04a49b51c00427efcea752af6a0bc99
 
