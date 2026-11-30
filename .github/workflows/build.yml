@@ -1,0 +1,53 @@
+
+name: Cloud Board CI
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # GitHub 저장소 코드 가져오기
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Docker 빌드 환경 설정
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # GitHub Container Registry 로그인
+      - name: Login to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # 백엔드 이미지 빌드 및 업로드
+      - name: Build and push backend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./backend
+          push: true
+          tags: |
+            ghcr.io/junha100/cloud-native-board-backend:latest
+            ghcr.io/junha100/cloud-native-board-backend:${{ github.sha }}
+
+      # 프론트엔드 이미지 빌드 및 업로드
+      - name: Build and push frontend
+        uses: docker/build-push-action@v6
+        with:
+          context: ./frontend
+          push: true
+          tags: |
+            ghcr.io/junha100/cloud-native-board-frontend:latest
+            ghcr.io/junha100/cloud-native-board-frontend:${{ github.sha }}
+
